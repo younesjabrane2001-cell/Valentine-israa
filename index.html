@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #ffafcc, #ffc8dd);
+    }
+
+    .frame {
+      background: #fff0f6;
+      padding: 60px;
+      border-radius: 25px;
+      border: 5px dashed #ff4d6d;
+      box-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+      text-align: center;
+      position: relative; /* IMPORTANT */
+      width: 450px;
+      height: 300px;
+    }
+
+    .frame::before {
+      content: "💖 💕 💖 💕";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff0f6;
+      padding: 0 15px;
+      font-size: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #c9184a;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #no {
+      background-color: #6c757d;
+      color: white;
+      position: absolute; /* relative to frame */
+    }
+  </style>
+</head>
+<body>
+  <div class="frame" id="frame">
+    <h1>Hey Israa, will you be my Valentine? 💖</h1>
+
+    <button id="yes" onclick="goYes()">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const frame = document.getElementById("frame");
+
+    noBtn.addEventListener("mouseover", () => {
+      const frameRect = frame.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = frame.clientWidth - btnRect.width;
+      const maxY = frame.clientHeight - btnRect.height;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function goYes() {
+      window.location.href = "yes.html";
+    }
+  </script>
+</body>
+</html>
